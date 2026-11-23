@@ -26,3 +26,6 @@
 ## Development
 
 See `pyproject.toml` `[tool.hatch.envs.default]`: pytest, pytest-cov.
+
+The documentation build installs its own dependencies with `uvx`.
+See `src_docs/build.sh` for the ProperDocs, fly-january and plugin versions.

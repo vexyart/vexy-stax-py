@@ -1,4 +1,4 @@
-# vexy-stax
+# vexy-stax {data-toc-label="Stax"}
 
 ![vexy-stax icon](assets/icon.png){ width="96" }
 

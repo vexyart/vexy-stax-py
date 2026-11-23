@@ -14,7 +14,7 @@ nav:
       - Engines: engines.md
       - Geometry: geometry.md
       - Python API: python-api.md
-      - vexy-stax-js: browser.md
+      - Browser renderer: browser.md
   - Project:
       - Architecture and contributing: architecture.md
       - Troubleshooting: troubleshooting.md

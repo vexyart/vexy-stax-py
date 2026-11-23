@@ -7,10 +7,6 @@ ships clean today (ruff + mypy clean, 85 tests green).
 
 ## Docs
 
-- [ ] Consider a ProperDocs + MaterialX (`src_docs/md/` + `src_docs/mkdocs.yaml`
-      compiling into `docs/`) build to match the richer sibling docs, if the flat
-      12-chapter just-the-docs Jekyll site ever outgrows itself. The current
-      Jekyll site is complete and correct, so this is optional polish.
 - [ ] Add a dedicated `scene-format.md` cross-reference table that diffs the Python
       and JS scene-schema versions, so the two stay provably in sync with `SPEC.md`.
 

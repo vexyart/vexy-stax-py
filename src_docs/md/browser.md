@@ -1,4 +1,4 @@
-# vexy-stax-js
+# vexy-stax-js {data-toc-label="Browser renderer"}
 
 [vexy-stax-js](https://vexy.dev/vexy-stax-js/) is the browser counterpart of vexy-stax-py. It reads the same scene format and renders it live with three.js. Its own documentation covers the JavaScript API; this page explains how the two packages relate.
 

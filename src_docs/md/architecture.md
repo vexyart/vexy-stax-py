@@ -23,7 +23,7 @@ vexy-stax-py/
 ├── schema/                  # JSON Schema and an example scene
 ├── testdata/                # airbl, airbl-lores, airbl-orig sample decks + scenes
 ├── tests/                   # pytest suite
-├── src_docs/                # this documentation (ProperDocs + MaterialX)
+├── src_docs/                # this documentation (ProperDocs + fly-january)
 ├── docs/                    # built site served by GitHub Pages (generated)
 ├── SPEC.md                  # normative scene format and geometry specification
 ├── example.py               # renders the showcase with every available engine

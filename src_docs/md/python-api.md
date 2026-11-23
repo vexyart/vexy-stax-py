@@ -32,7 +32,7 @@ pygfx.render_image(scene, "compact", Path("stack.png"))
 get_engine("blender").render_video(scene, Path("morph.mp4"))
 ```
 
-## `vexy_stax.scene`
+## `vexy_stax.scene` {data-toc-label="Scene model"}
 
 ### `load_scene(path)`
 
@@ -96,7 +96,7 @@ Path("scene.json").write_text(scene.model_dump_json(by_alias=True, indent=2, exc
 
 `by_alias=True` writes the `$schema` key under its JSON name. `exclude_none=True` leaves out unset optional fields, including per-slide `gap: null`, which would otherwise read back as "minimal gap".
 
-## `vexy_stax.geometry`
+## `vexy_stax.geometry` {data-toc-label="Geometry"}
 
 All functions take a `Scene` and return plain values. See [Geometry](geometry.md) for the formulas.
 
@@ -133,7 +133,7 @@ g.plate_edge_width(scene)          # border thickness in points
 g.default_font_path()              # Path to vexy-stax.ttf, or None
 ```
 
-## `vexy_stax.engines`
+## `vexy_stax.engines` {data-toc-label="Render engines"}
 
 ```python
 from vexy_stax.engines import Engine, all_engines, available_engines, get_engine, is_available, register
@@ -149,7 +149,7 @@ from vexy_stax.engines import Engine, all_engines, available_engines, get_engine
 
 `render_image(scene, view, out)` writes a PNG; `render_video(scene, out)` writes an MP4 and raises `ValueError` when the scene has no transition. See [Engines](engines.md).
 
-## `vexy_stax.images`
+## `vexy_stax.images` {data-toc-label="Image compositing"}
 
 ```python
 from vexy_stax.images import overlay_images, read_images
@@ -161,7 +161,7 @@ overlay_images(infos, "flat.png")
 
 `overlay_images` builds a canvas as large as the widest and tallest image, centres each image horizontally, aligns it to the bottom, and alpha-composites from index 0 (back) to the last (front). It is what `vexy-stax overlay` runs.
 
-## `vexy_stax.juicy`
+## `vexy_stax.juicy` {data-toc-label="Colour correction"}
 
 Per-channel linear colour correction. It compares a flat Pillow overlay with a 3D stack render and corrects the render toward the overlay's colours.
 
@@ -177,6 +177,6 @@ apply_video("morph.mp4", corrections)                       # re-encodes the vid
 
 The scene's `juicy` flag records the intent, but the `render` and `video` commands don't call these functions; call them yourself.
 
-## `vexy_stax.showcase`
+## `vexy_stax.showcase` {data-toc-label="Showcase runner"}
 
 `run_showcase(...)` renders a compact still, an expanded still and a short transition video of `testdata/airbl.scene.json` with each available engine into `outputs/<engine>/`, and checks that each still is not blank (pixel standard deviation above `STD_GATE = 20.0`). `example.py` in the repository root calls it. It is a development tool and expects a repository checkout.

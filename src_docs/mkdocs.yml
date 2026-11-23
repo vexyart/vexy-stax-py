@@ -1,15 +1,15 @@
 # this_file: src_docs/mkdocs.yml
-site_name: vexy-stax-py
+site_name: Stax
 site_description: Render layered PNGs as 3D glass plates in two views, from a shared JSON scene format
 site_url: https://vexy.dev/vexy-stax-py/
 repo_url: https://github.com/vexyart/vexy-stax-py
-repo_name: vexyart/vexy-stax-py
+repo_name: GitHub
 edit_uri: edit/main/src_docs/md/
 docs_dir: md
 site_dir: ../docs
 use_directory_urls: true
 theme:
-  name: materialx
+  name: fly-january
   features:
     - navigation.sections
     - navigation.top
@@ -45,7 +45,13 @@ markdown_extensions:
   - pymdownx.tabbed: {alternate_style: true}
   - pymdownx.tasklist: {custom_checkbox: true}
 plugins:
-  - materialx/meta
-  - materialx/tags
+  - meta
+  - tags
   - awesome-nav
-  - materialx/search
+  - search
+  - fly
+extra:
+  fly:
+    chrome: none
+    hue: indigo
+    links: accent
