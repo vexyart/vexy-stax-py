@@ -8,6 +8,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The documentation build now accepts fly-january 0.3.0 or later.
+
 - `./publish.sh` hands the local wheel and sdist to `pypi-upload.yml` for PyPI Trusted Publishing. The tag workflow creates the GitHub release. The owner must configure a trusted publisher on PyPI project `vexy-stax` for `vexyart/vexy-stax-py`, workflow `pypi-upload.yml`, environment `pypi`.
 - Site now uses the fly-january 0.2.1 theme (chrome: none).
 - **Pillow resampling constants use the modern `Image.Resampling.*` API** in the
