@@ -107,9 +107,11 @@ The version comes from git tags through hatch-vcs (`[tool.hatch.version] source 
 1. `uvx gitnextver` commits pending changes, tags the next `vX.Y.Z` and pushes.
 2. The script checks that `HEAD` carries a `vX.Y.Z` tag and stops if not.
 3. `./build.sh package` builds the sdist and wheel and checks them with twine.
-4. `uv publish` uploads them. It needs `UV_PUBLISH_TOKEN` or another uv publish credential.
+4. With `gh` signed in, `scripts/pypi-upload.sh` attaches both files to a draft GitHub release, dispatches `pypi-upload.yml` and waits for the result. The workflow uploads the files through PyPI Trusted Publishing (OIDC) and deletes the draft after a successful upload.
 
-Pushing the tag also starts the `Release` GitHub workflow, which builds the package and uploads it with PyPI trusted publishing (`skip-existing`, so a version already uploaded by `publish.sh` doesn't fail it) and creates a GitHub release with the built files.
+Configure the trusted publisher on the PyPI project `vexy-stax` with repository `vexyart/vexy-stax-py`, workflow `pypi-upload.yml` and environment `pypi`.
+
+Pushing the version tag also starts `release.yml`, which builds the package and attaches its wheel and sdist to the public GitHub release.
 
 ## Documentation
 

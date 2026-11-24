@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- `./publish.sh` hands the local wheel and sdist to `pypi-upload.yml` for PyPI Trusted Publishing. The tag workflow creates the GitHub release. The owner must configure a trusted publisher on PyPI project `vexy-stax` for `vexyart/vexy-stax-py`, workflow `pypi-upload.yml`, environment `pypi`.
 - Site now uses the fly-january 0.2.1 theme (chrome: none).
 - **Pillow resampling constants use the modern `Image.Resampling.*` API** in the
   blender, pygfx, and playwright engines (`Image.LANCZOS` → `Image.Resampling.LANCZOS`,
@@ -27,6 +28,7 @@ All notable changes to this project are documented here.
 
 ### Docs
 
+- Documented the shared v1 scene schema and compared the Python and JavaScript readers in the browser guide (`3c97bb0`).
 - README now leads with `pip install vexy-stax` (the published PyPI name) and keeps
   the `uv sync` dev-checkout path as the secondary option.
 - Added `docs/assets/icon.png` — a monochrome pen-line project icon.

@@ -1361,9 +1361,10 @@
 <li><code>uvx gitnextver</code> commits pending changes, tags the next <code>vX.Y.Z</code> and pushes.</li>
 <li>The script checks that <code>HEAD</code> carries a <code>vX.Y.Z</code> tag and stops if not.</li>
 <li><code>./build.sh package</code> builds the sdist and wheel and checks them with twine.</li>
-<li><code>uv publish</code> uploads them. It needs <code>UV_PUBLISH_TOKEN</code> or another uv publish credential.</li>
+<li>With <code>gh</code> signed in, <code>scripts/pypi-upload.sh</code> attaches both files to a draft GitHub release, dispatches <code>pypi-upload.yml</code> and waits for the result. The workflow uploads the files through PyPI Trusted Publishing (OIDC) and deletes the draft after a successful upload.</li>
 </ol>
-<p>Pushing the tag also starts the <code>Release</code> GitHub workflow, which builds the package and uploads it with PyPI trusted publishing (<code>skip-existing</code>, so a version already uploaded by <code>publish.sh</code> doesn't fail it) and creates a GitHub release with the built files.</p>
+<p>Configure the trusted publisher on the PyPI project <code>vexy-stax</code> with repository <code>vexyart/vexy-stax-py</code>, workflow <code>pypi-upload.yml</code> and environment <code>pypi</code>.</p>
+<p>Pushing the version tag also starts <code>release.yml</code>, which builds the package and attaches its wheel and sdist to the public GitHub release.</p>
 <h2 id="documentation">Documentation<a aria-label="Permanent link" class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
 <p>The documentation sources are in <code>src_docs/md/</code>, configured by <code>src_docs/mkdocs.yml</code>. The <code>Docs</code> workflow rebuilds <code>docs/</code> on every push to <code>main</code> that touches <code>src_docs/</code>, and GitHub Pages serves <code>docs/</code> at <a href="https://vexy.dev/vexy-stax-py/">https://vexy.dev/vexy-stax-py/</a>. Edit the Markdown in <code>src_docs/md/</code>, never the generated HTML in <code>docs/</code>.</p>
 

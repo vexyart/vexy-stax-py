@@ -28,25 +28,6 @@ jobs:
           name: dist
           path: dist/
 
-  publish-pypi:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/p/vexy-stax
-    permissions:
-      id-token: write  # PyPI Trusted Publishing (OIDC); no PYPI_TOKEN needed
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist/
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          skip-existing: true  # publish.sh may already have uploaded this version
-
   github-release:
     needs: build
     runs-on: ubuntu-latest
