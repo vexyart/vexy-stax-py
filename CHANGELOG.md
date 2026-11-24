@@ -8,7 +8,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
-- Site now uses the fly-january 0.1.1 theme (chrome: none).
+- Site now uses the fly-january 0.2.1 theme (chrome: none).
 - **Pillow resampling constants use the modern `Image.Resampling.*` API** in the
   blender, pygfx, and playwright engines (`Image.LANCZOS` → `Image.Resampling.LANCZOS`,
   `Image.BILINEAR` → `Image.Resampling.BILINEAR`). Same behaviour; drops the deprecated

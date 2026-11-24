@@ -4,7 +4,7 @@ this_file: WORK.md
 
 # Work log
 
-## 2026-11-24 — fly-january 0.1.1
+## 2026-11-24 — fly-january 0.2.1
 
 - `./build.sh docs` passed in strict mode with zero warnings and regenerated 16 HTML pages in `docs/`. The site uses unbranded chrome and keeps the light/dark switch.
 - Static checks found no branded menus or labels in the chrome. The 48 Fly stylesheet and script references matched the installed assets, all 16 pages used the generic MaterialX favicon, and all 144 existing heading anchors survived.

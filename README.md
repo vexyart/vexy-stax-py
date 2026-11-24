@@ -84,7 +84,7 @@ uv run pytest -q
 ## Build the documentation
 
 Run `./build.sh docs` to build `src_docs/md/` into `docs/` in strict mode.
-The build installs fly-january 0.1.1 for ProperDocs. The site uses `chrome: none`.
+The build installs fly-january 0.2.1 for ProperDocs. The site uses `chrome: none`.
 
 ## License
 
