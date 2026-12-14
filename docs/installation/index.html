@@ -1306,24 +1306,22 @@
 <h2 id="install-from-a-checkout">Install from a checkout<a aria-label="Permanent link" class="headerlink" href="#install-from-a-checkout" title="Permanent link">&para;</a></h2>
 <p>Use this when you want to change the code or run the tests.</p>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-stax-py.git
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-stax-py
 </code></pre></div>
-</li>
-<li>
-<p>Create the virtual environment and install the package with its development dependencies:</p>
+<ol>
+<li>Create the virtual environment and install the package with its development dependencies:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>uv<span class="w"> </span>sync
 </code></pre></div>
-</li>
-<li>
-<p>Run the CLI from the environment:</p>
+<ol>
+<li>Run the CLI from the environment:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>run<span class="w"> </span>vexy-stax<span class="w"> </span>engines
 </code></pre></div>
-</li>
-</ol>
 <p>The version is derived from the git tags by hatch-vcs, so a checkout needs its git history (not a bare source export) to report a proper version.</p>
 <h2 id="verify-the-install">Verify the install<a aria-label="Permanent link" class="headerlink" href="#verify-the-install" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vexy-stax<span class="w"> </span>engines

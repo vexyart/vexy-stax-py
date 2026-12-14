@@ -1230,10 +1230,12 @@
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Remove the explicit <code>gap: null</code> entries</p>
-<p><code>dir2scene</code> writes <code>"gap": null</code> into every slide. In the scene format an <strong>explicit</strong> <code>null</code> gap means "minimal gap", so every plate collapses to 3 points in the expanded view too. Delete the per-slide <code>gap</code> keys so the slides inherit <code>camera.gap</code>, for example with jq:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>jq<span class="w"> </span><span class="s1">'del(.slides[].gap)'</span><span class="w"> </span>scene.json<span class="w"> </span>&gt;<span class="w"> </span>scene.tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mv<span class="w"> </span>scene.tmp<span class="w"> </span>scene.json
-</code></pre></div>
 </div>
+<p><code>dir2scene</code> writes <code>"gap": null</code> into every slide. In the scene format an <strong>explicit</strong> <code>null</code> gap means "minimal gap", so every plate collapses to 3 points in the expanded view too. Delete the per-slide <code>gap</code> keys so the slides inherit <code>camera.gap</code>, for example with jq:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>```bash
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>jq 'del(.slides[].gap)' scene.json &gt; scene.tmp &amp;&amp; mv scene.tmp scene.json
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>```
+</code></pre></div>
 <h2 id="2-render-the-expanded-view">2. Render the expanded view<a aria-label="Permanent link" class="headerlink" href="#2-render-the-expanded-view" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vexy-stax<span class="w"> </span>render<span class="w"> </span>scene.json<span class="w"> </span>--view<span class="w"> </span>expanded<span class="w"> </span>--out<span class="w"> </span>beauty.png
 </code></pre></div>
