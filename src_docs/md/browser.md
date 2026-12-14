@@ -4,11 +4,11 @@
 
 ## What the two packages share
 
-| Shared piece | Python | JavaScript |
-|--------------|--------|------------|
-| Scene format | `vexy_stax/scene.py` (Pydantic) | `src/scene.js` |
-| JSON Schema | `schema/vexy-stax-scene.schema.json` | the same schema |
-| View math | `vexy_stax/geometry.py` | `src/geometry.js` |
+| Shared piece | Python                               | JavaScript        |
+| ------------ | ------------------------------------ | ----------------- |
+| Scene format | `vexy_stax/scene.py` (Pydantic)      | `src/scene.js`    |
+| JSON Schema  | `schema/vexy-stax-scene.schema.json` | the same schema   |
+| View math    | `vexy_stax/geometry.py`              | `src/geometry.js` |
 
 Both parsers reject unknown fields, and both geometry modules implement the formulas in [Geometry](geometry.md), including the bisection solve for the expanded camera. A scene file written for one package renders with the same framing in the other.
 

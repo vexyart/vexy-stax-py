@@ -38,23 +38,23 @@ Use this when you want to change the code or run the tests.
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-stax-py.git
-    cd vexy-stax-py
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-stax-py.git
+   cd vexy-stax-py
+   ```
 
-2. Create the virtual environment and install the package with its development dependencies:
+1. Create the virtual environment and install the package with its development dependencies:
 
-    ```bash
-    uv venv --python 3.12
-    uv sync
-    ```
+   ```bash
+   uv venv --python 3.12
+   uv sync
+   ```
 
-3. Run the CLI from the environment:
+1. Run the CLI from the environment:
 
-    ```bash
-    uv run vexy-stax engines
-    ```
+   ```bash
+   uv run vexy-stax engines
+   ```
 
 The version is derived from the git tags by hatch-vcs, so a checkout needs its git history (not a bare source export) to report a proper version.
 
@@ -72,10 +72,10 @@ Available engines: blender, playwright, pygfx
 
 The check is cheap and does not import the engines:
 
-| Engine | Listed when |
-|--------|-------------|
-| `blender` | a `blender` binary is on `PATH` |
-| `pygfx` | the `pygfx` Python package is importable |
+| Engine       | Listed when                                   |
+| ------------ | --------------------------------------------- |
+| `blender`    | a `blender` binary is on `PATH`               |
+| `pygfx`      | the `pygfx` Python package is importable      |
 | `playwright` | the `playwright` Python package is importable |
 
 Because `pygfx` and `playwright` are package dependencies, both are normally listed. Being listed does not guarantee the engine can render; the next section lists what each one still needs.
@@ -100,8 +100,8 @@ Without it the video command fails with `ffmpeg not found on PATH`.
 vexy-stax runs Blender as a separate process. Install Blender and make the `blender` binary reachable. The engine looks for it in this order:
 
 1. `blender` on `PATH`
-2. `/opt/homebrew/bin/blender`
-3. `/Applications/Blender.app/Contents/MacOS/Blender`
+1. `/opt/homebrew/bin/blender`
+1. `/Applications/Blender.app/Contents/MacOS/Blender`
 
 On macOS, `brew install --cask blender` works. To put the app bundle's binary on `PATH`:
 

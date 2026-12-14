@@ -2,15 +2,15 @@
 
 Every CLI command is a thin wrapper around the package modules, so anything the CLI does you can do from Python.
 
-| Module | Contents |
-|--------|----------|
-| `vexy_stax.scene` | Pydantic v2 scene model and `load_scene()` |
+| Module               | Contents                                                   |
+| -------------------- | ---------------------------------------------------------- |
+| `vexy_stax.scene`    | Pydantic v2 scene model and `load_scene()`                 |
 | `vexy_stax.geometry` | Camera poses, gaps, opacities, caption layout, frame plans |
-| `vexy_stax.engines` | Engine protocol and registry |
-| `vexy_stax.images` | Pillow image reading and flat compositing |
-| `vexy_stax.juicy` | Per-channel colour matching between renders |
-| `vexy_stax.showcase` | The showcase runner behind `example.py` |
-| `vexy_stax.cli` | The `Stax` Fire CLI and `main()` |
+| `vexy_stax.engines`  | Engine protocol and registry                               |
+| `vexy_stax.images`   | Pillow image reading and flat compositing                  |
+| `vexy_stax.juicy`    | Per-channel colour matching between renders                |
+| `vexy_stax.showcase` | The showcase runner behind `example.py`                    |
+| `vexy_stax.cli`      | The `Stax` Fire CLI and `main()`                           |
 
 `vexy_stax.__version__` holds the installed version.
 
@@ -58,12 +58,12 @@ from vexy_stax.scene import (
 
 Every model sets `extra="forbid"`. The type aliases are:
 
-| Alias | Values |
-|-------|--------|
-| `View` | `"expanded"`, `"compact"` |
+| Alias            | Values                                                             |
+| ---------------- | ------------------------------------------------------------------ |
+| `View`           | `"expanded"`, `"compact"`                                          |
 | `TransitionKind` | `"expand"`, `"collapse"`, `"expand_collapse"`, `"collapse_expand"` |
-| `ShowIn` | `"expanded"`, `"compact"`, `"both"`, `"none"` |
-| `Easing` | `"linear"`, `"easeInOutCubic"`, `"easeOutCubic"`, `"easeInCubic"` |
+| `ShowIn`         | `"expanded"`, `"compact"`, `"both"`, `"none"`                      |
+| `Easing`         | `"linear"`, `"easeInOutCubic"`, `"easeOutCubic"`, `"easeInCubic"`  |
 
 `Slide.resolved_opacity(view)` returns the slide's opacity in one view, whether `opacity` is a number or an `OpacityPerView`.
 
@@ -139,13 +139,13 @@ g.default_font_path()              # Path to vexy-stax.ttf, or None
 from vexy_stax.engines import Engine, all_engines, available_engines, get_engine, is_available, register
 ```
 
-| Function | Returns |
-|----------|---------|
-| `all_engines()` | every registered name: `['blender', 'playwright', 'pygfx']` |
-| `available_engines()` | registered names whose dependency probe succeeds |
-| `is_available(name)` | `True` if the probe for `name` succeeds |
-| `get_engine(name)` | the engine instance; `KeyError` for an unknown name |
-| `register(engine)` | registers an engine instance under `engine.name` |
+| Function              | Returns                                                     |
+| --------------------- | ----------------------------------------------------------- |
+| `all_engines()`       | every registered name: `['blender', 'playwright', 'pygfx']` |
+| `available_engines()` | registered names whose dependency probe succeeds            |
+| `is_available(name)`  | `True` if the probe for `name` succeeds                     |
+| `get_engine(name)`    | the engine instance; `KeyError` for an unknown name         |
+| `register(engine)`    | registers an engine instance under `engine.name`            |
 
 `render_image(scene, view, out)` writes a PNG; `render_video(scene, out)` writes an MP4 and raises `ValueError` when the scene has no transition. See [Engines](engines.md).
 

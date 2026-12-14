@@ -1,98 +1,98 @@
 {
-  "background": "#ffffff",
-  "camera": {
-    "distance": "100%",
-    "angle": 60,
-    "elevation": 6,
-    "fov": 1,
-    "gap": 4030
-  },
-  "caption_defaults": {
-    "color": "#222222",
-    "size": 403
-  },
-  "edge": {
-    "width": 0
-  },
-  "floor": {
-    "color": "#ffffff",
-    "opacity": 0,
-    "reflectivity": 0.0
-  },
-  "juicy": false,
-  "size": {
-    "height": 4030,
-    "width": 6234
-  },
-  "slides": [
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "Source image"
-      },
-      "src": "airbl/airbl-020-source.png"
-    },
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "Background"
-      },
-      "src": "airbl/airbl-030-pink.png"
-    },
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "Halftone fill"
-      },
-      "src": "airbl/airbl-040-stars.png"
-    },
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "Handmade fill"
-      },
-      "src": "airbl/airbl-050-backdrop.png"
-    },
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "Handmade fill"
-      },
-      "src": "airbl/airbl-060-outline.png"
-    },
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "Handmade fill"
-      },
-      "src": "airbl/airbl-070-inline.png"
-    },
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "Halftone fill"
-      },
-      "opacity": {
-        "compact": 0.4,
-        "expanded": 1
-      },
-      "src": "airbl/airbl-080-halftone.png"
-    },
-    {
-      "caption": {
-        "show_in": "expanded",
-        "text": "App UI"
-      },
-      "src": "airbl/airbl-090-ui.png"
-    }
-  ],
-  "transition": {
-    "duration": 4,
-    "easing": "easeInOutCubic",
-    "fps": 20,
-    "kind": "expand_collapse",
-    "wait": 1
-  },
-  "version": 1,
-  "view": "expanded"
+	"background": "#ffffff",
+	"camera": {
+		"distance": "100%",
+		"angle": 60,
+		"elevation": 6,
+		"fov": 1,
+		"gap": 4030
+	},
+	"caption_defaults": {
+		"color": "#222222",
+		"size": 403
+	},
+	"edge": {
+		"width": 0
+	},
+	"floor": {
+		"color": "#ffffff",
+		"opacity": 0,
+		"reflectivity": 0.0
+	},
+	"juicy": false,
+	"size": {
+		"height": 4030,
+		"width": 6234
+	},
+	"slides": [
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "Source image"
+			},
+			"src": "airbl/airbl-020-source.png"
+		},
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "Background"
+			},
+			"src": "airbl/airbl-030-pink.png"
+		},
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "Halftone fill"
+			},
+			"src": "airbl/airbl-040-stars.png"
+		},
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "Handmade fill"
+			},
+			"src": "airbl/airbl-050-backdrop.png"
+		},
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "Handmade fill"
+			},
+			"src": "airbl/airbl-060-outline.png"
+		},
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "Handmade fill"
+			},
+			"src": "airbl/airbl-070-inline.png"
+		},
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "Halftone fill"
+			},
+			"opacity": {
+				"compact": 0.4,
+				"expanded": 1
+			},
+			"src": "airbl/airbl-080-halftone.png"
+		},
+		{
+			"caption": {
+				"show_in": "expanded",
+				"text": "App UI"
+			},
+			"src": "airbl/airbl-090-ui.png"
+		}
+	],
+	"transition": {
+		"duration": 4,
+		"easing": "easeInOutCubic",
+		"fps": 20,
+		"kind": "expand_collapse",
+		"wait": 1
+	},
+	"version": 1,
+	"view": "expanded"
 }

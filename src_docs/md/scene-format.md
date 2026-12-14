@@ -89,23 +89,23 @@ The comments below are for explanation only; JSON itself does not allow comments
 
 ## Top-level fields
 
-| Field | Type | Default | Meaning |
-|-------|------|---------|---------|
-| `version` | integer | `1` | Format version. Must be `1`. |
-| `slides` | array | — | Slides, back to front. At least one. |
-| `view` | string | `"expanded"` | Initial view. |
-| `size` | object | `1920 × 1080` | Output size in pixels. |
-| `camera` | object | see reference | Camera and expanded spacing. |
-| `transition` | object or null | `null` | The animation. Required for video. |
-| `video` | object | see reference | Video size, frame rate and held frames. |
-| `floor` | object | invisible pane, faint reflection | Floor appearance. |
-| `edge` | object | `width` 0 | Plate borders. |
-| `background` | string | `"#ffffff"` | Background colour. |
-| `juicy` | boolean | `false` | Python-only colour-matching flag. |
-| `captions` | boolean | `true` | Draw caption plates at all. |
-| `caption_defaults` | object or null | `null` | Default caption style. |
-| `caption_fade` | object or null | `null` | Caption fade timing. |
-| `$schema` | string | — | Optional schema pointer; accepted and ignored. |
+| Field              | Type           | Default                          | Meaning                                        |
+| ------------------ | -------------- | -------------------------------- | ---------------------------------------------- |
+| `version`          | integer        | `1`                              | Format version. Must be `1`.                   |
+| `slides`           | array          | —                                | Slides, back to front. At least one.           |
+| `view`             | string         | `"expanded"`                     | Initial view.                                  |
+| `size`             | object         | `1920 × 1080`                    | Output size in pixels.                         |
+| `camera`           | object         | see reference                    | Camera and expanded spacing.                   |
+| `transition`       | object or null | `null`                           | The animation. Required for video.             |
+| `video`            | object         | see reference                    | Video size, frame rate and held frames.        |
+| `floor`            | object         | invisible pane, faint reflection | Floor appearance.                              |
+| `edge`             | object         | `width` 0                        | Plate borders.                                 |
+| `background`       | string         | `"#ffffff"`                      | Background colour.                             |
+| `juicy`            | boolean        | `false`                          | Python-only colour-matching flag.              |
+| `captions`         | boolean        | `true`                           | Draw caption plates at all.                    |
+| `caption_defaults` | object or null | `null`                           | Default caption style.                         |
+| `caption_fade`     | object or null | `null`                           | Caption fade timing.                           |
+| `$schema`          | string         | —                                | Optional schema pointer; accepted and ignored. |
 
 Every field is described in the [Scene reference](scene-reference.md).
 
@@ -115,12 +115,12 @@ Every field is described in the [Scene reference](scene-reference.md).
 
 For a scene at `/work/deck/scene.json`:
 
-| `src` in the file | After loading |
-|-------------------|---------------|
-| `layers/a.png` | `/work/deck/layers/a.png` |
-| `../shared/b.png` | `/work/shared/b.png` |
-| `/abs/c.png` | `/abs/c.png` |
-| `data:image/png;base64,...` | unchanged |
+| `src` in the file           | After loading             |
+| --------------------------- | ------------------------- |
+| `layers/a.png`              | `/work/deck/layers/a.png` |
+| `../shared/b.png`           | `/work/shared/b.png`      |
+| `/abs/c.png`                | `/abs/c.png`              |
+| `data:image/png;base64,...` | unchanged                 |
 
 ## Generating a scene
 

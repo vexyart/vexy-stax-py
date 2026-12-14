@@ -22,11 +22,11 @@ The **deck** is the stack of plates along the `Z` axis:
 
 vexy-stax uses a right-handed, Y-up frame, the same one three.js uses. The Blender render script, the pygfx engine and the JS stage all build their scenes in it, so camera poses can be exchanged between renderers.
 
-| Axis | Meaning |
-|------|---------|
-| `X` | Plate width. Plates are centred on `X = 0`. |
-| `Y` | Up. The floor line is `Y = -height/2`. |
-| `Z` | Depth. The front plate is at `Z = 0`; `+Z` points toward the viewer. |
+| Axis | Meaning                                                              |
+| ---- | -------------------------------------------------------------------- |
+| `X`  | Plate width. Plates are centred on `X = 0`.                          |
+| `Y`  | Up. The floor line is `Y = -height/2`.                               |
+| `Z`  | Depth. The front plate is at `Z = 0`; `+Z` points toward the viewer. |
 
 The camera framing is computed from `scene.size`, so all engines frame the deck the same way even if individual images differ in size.
 
@@ -50,19 +50,19 @@ The camera framing is computed from `scene.size`, so all engines frame the deck 
 
 A **transition** animates between the two views. It is made of one or two **legs**:
 
-| `kind` | Legs |
-|--------|------|
-| `expand` | compact → expanded |
-| `collapse` | expanded → compact |
+| `kind`            | Legs                                        |
+| ----------------- | ------------------------------------------- |
+| `expand`          | compact → expanded                          |
+| `collapse`        | expanded → compact                          |
 | `expand_collapse` | compact → expanded, then expanded → compact |
 | `collapse_expand` | expanded → compact, then compact → expanded |
 
 Each leg lasts `duration` seconds. After each leg the view holds still for `wait` seconds. During a leg, a morph factor `t` runs from 0 (compact) to 1 (expanded), or back, shaped by the `easing` curve. At each frame vexy-stax interpolates:
 
 1. the camera position, target, field of view and near plane (linear interpolation between the compact and expanded poses),
-2. every gap, from `MIN_GAP` to its expanded value,
-3. every slide's opacity, from its compact to its expanded value,
-4. every caption's opacity, with the staggered fade described in [Captions](captions.md).
+1. every gap, from `MIN_GAP` to its expanded value,
+1. every slide's opacity, from its compact to its expanded value,
+1. every caption's opacity, with the staggered fade described in [Captions](captions.md).
 
 Video output also holds the first and last frame for a number of frames (10 each by default), so a clip opens and closes on a still image.
 
@@ -70,11 +70,11 @@ Video output also holds the first and last frame for a number of frames (10 each
 
 Four named curves are available. All interpolation in a leg uses the same curve.
 
-| Name | Shape |
-|------|-------|
-| `linear` | `t` |
-| `easeInCubic` | `t³`: slow start, fast finish |
-| `easeOutCubic` | `1 − (1 − t)³`: fast start, slow finish |
+| Name             | Shape                                                    |
+| ---------------- | -------------------------------------------------------- |
+| `linear`         | `t`                                                      |
+| `easeInCubic`    | `t³`: slow start, fast finish                            |
+| `easeOutCubic`   | `1 − (1 − t)³`: fast start, slow finish                  |
 | `easeInOutCubic` | `4t³` below 0.5, `1 − (−2t + 2)³ / 2` above: the default |
 
 `easeInOutCubic` concentrates motion in the middle of the leg. Use `linear` for constant-speed motion.

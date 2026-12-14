@@ -14,7 +14,7 @@ deliverables share that format:
 
 This document is the contract and unified specification for the scene format and render engines.
 
----
+______________________________________________________________________
 
 ## 1. Concepts and terminology
 
@@ -30,20 +30,20 @@ tallest slide at `Y=0` (per legacy `SCENE.md §1`).
 
 Two **views** only (issue 301 §4):
 
-| This spec   | Legacy aliases                  | Description                                              |
-|-------------|---------------------------------|----------------------------------------------------------|
-| `expanded`  | beauty, angled, hero-shot start | Angled camera; plates spaced apart by `gap`; captions on |
-| `compact`   | stack, hero, straight-on        | Head-on camera; plates collapsed to `MIN_GAP` (≈3 pt)    |
+| This spec  | Legacy aliases                  | Description                                              |
+| ---------- | ------------------------------- | -------------------------------------------------------- |
+| `expanded` | beauty, angled, hero-shot start | Angled camera; plates spaced apart by `gap`; captions on |
+| `compact`  | stack, hero, straight-on        | Head-on camera; plates collapsed to `MIN_GAP` (≈3 pt)    |
 
 A **transition** animates between the two views over `duration` seconds, with an
 optional `wait` hold at the far end:
 
-| Transition          | From → To (→ hold → back)        |
-|---------------------|----------------------------------|
-| `expand`            | compact → expanded               |
-| `collapse`          | expanded → compact               |
-| `expand_collapse`   | compact → expanded → compact     |
-| `collapse_expand`   | expanded → compact → expanded    |
+| Transition        | From → To (→ hold → back)     |
+| ----------------- | ----------------------------- |
+| `expand`          | compact → expanded            |
+| `collapse`        | expanded → compact            |
+| `expand_collapse` | compact → expanded → compact  |
+| `collapse_expand` | expanded → compact → expanded |
 
 During any transition, per-slide **opacity** is interpolated alongside camera
 and spacing (the one addition issue 301 §3 mandates over the legacy format).
@@ -55,7 +55,7 @@ the boundary frame states, so the clip opens and closes on a steady image. The v
 params (dimensions, fps, transition frame count, hold counts) live in the `video` scene
 section (§2.4) — see precedence there.
 
----
+______________________________________________________________________
 
 ## 2. Shared scene format v1
 
@@ -159,6 +159,7 @@ issue 312.)
 factor `t` (0=compact, 1=expanded), computed once in `geometry.caption_opacities` and
 consumed by every engine (and carried per-frame on `FrameState.caption_opacities`), so
 all renderers fade identically:
+
 - `expanded` captions are invisible in compact and fade in only during the **final
   `window` fraction** of the morph (`caption_fade.window`, default `0.9`), **staggered
   back→front** (`caption_fade.stagger`, default `0.3`) so the backmost label leads and
@@ -189,14 +190,14 @@ The optional `video` section centralizes the parameters used when an engine rend
 transition **video**, separating them from the `transition` (which still owns the
 *animation* — `kind`/`easing`/`wait`/`duration`):
 
-| Field        | Type        | Default                         | Meaning |
-|--------------|-------------|---------------------------------|---------|
-| `width`      | int / null  | `size.width`                    | Video pixel width. |
-| `height`     | int / null  | `size.height`                   | Video pixel height. |
-| `fps`        | int / null  | `transition.fps` (else `30`)    | Encoded frame rate; **overrides** `transition.fps` for video when set. |
-| `frames`     | int / null  | `round(duration·fps)`           | Number of TRANSITION frames **per leg**. |
-| `first_hold` | int (≥0)    | `10`                            | Held copies of the FIRST frame (still intro). |
-| `last_hold`  | int (≥0)    | `10`                            | Held copies of the LAST frame (still outro). |
+| Field        | Type       | Default                      | Meaning                                                                |
+| ------------ | ---------- | ---------------------------- | ---------------------------------------------------------------------- |
+| `width`      | int / null | `size.width`                 | Video pixel width.                                                     |
+| `height`     | int / null | `size.height`                | Video pixel height.                                                    |
+| `fps`        | int / null | `transition.fps` (else `30`) | Encoded frame rate; **overrides** `transition.fps` for video when set. |
+| `frames`     | int / null | `round(duration·fps)`        | Number of TRANSITION frames **per leg**.                               |
+| `first_hold` | int (≥0)   | `10`                         | Held copies of the FIRST frame (still intro).                          |
+| `last_hold`  | int (≥0)   | `10`                         | Held copies of the LAST frame (still outro).                           |
 
 **Precedence.** `video.fps`/`video.frames`/`video.width`/`video.height` win when set;
 otherwise each falls back to the legacy `transition`/`size`-derived value, so an unmodified
@@ -206,10 +207,9 @@ rendered length is `first_hold + legs·(frames + round(wait·fps)) + last_hold`.
 
 **Overrides.** Callers may override any field without editing the scene: the Python API
 (`Engine.render_video` reads `scene.video`; `geometry.frame_plan(scene, first_hold, last_hold)`
-takes explicit holds) and the CLI (`stax video --width --height --fps --frames --first_hold
---last_hold`).
+takes explicit holds) and the CLI (`stax video --width --height --fps --frames --first_hold --last_hold`).
 
----
+______________________________________________________________________
 
 ## 3. View geometry (normative)
 
@@ -230,8 +230,10 @@ depth-buffer flashing (legacy `SCENE.md §9`).
 
 **Compact view** — head-on, plates at `MIN_GAP = 3 pt`, **dual-axis crop-free fit**
 (issue 302 §1):
+
 - Camera sits head-on on `+Z` in front of the deck center, aimed at it:
   `position = (0, 0, target_z + distance)`.
+
 - For a `"P%"` distance, the frontmost plate (`Z = 0`, size `scene.size`) is fit so the
   *limiting* axis touches `P%` of the frame and the other axis only ever has extra
   padding — never a crop — regardless of viewport/scene aspect mismatch. With
@@ -244,10 +246,12 @@ depth-buffer flashing (legacy `SCENE.md §9`).
   d_fit = max(d_w, d_h)        # the limiting axis touches exactly P%
   distance = d_fit + depth/2   # depth = stack_depth(compact)
   ```
+
 - A numeric/`"500"` distance is taken as absolute points (no fit).
 
 **Expanded view** — angled hero shot, **margins matched to the projected gap**
 (issue 302 §2):
+
 - Plates spaced by `gap` (per-slide override allowed) ⇒ `stack_depth = Σ gaps[1:]`.
 - Base target = deck center `(0, 0, -stack_depth/2)`.
 - Direction target→camera from azimuth `angle` + `elevation`
@@ -269,7 +273,7 @@ depth-buffer flashing (legacy `SCENE.md §9`).
 per-slide opacity from compact→expanded endpoints with the easing curve;
 captions fade per §2.2.
 
----
+______________________________________________________________________
 
 ## 4. Repository layout
 
@@ -315,7 +319,7 @@ vexy-stax-dev/
 └── i.vexy.art/dev/vexy-stax/    # showcase, analogous to ../lines-nano (§7)
 ```
 
----
+______________________________________________________________________
 
 ## 5. vexy-stax-py
 
@@ -329,8 +333,9 @@ class Engine(Protocol):
 ```
 
 `geometry.py` produces, from a `Scene`, the per-frame camera + per-slide spacing
-+ per-slide opacity that every engine consumes — so the three engines share the
-math and only differ in how they draw.
+
+- per-slide opacity that every engine consumes — so the three engines share the
+  math and only differ in how they draw.
 
 ### 5.2 CLI
 
@@ -367,7 +372,7 @@ fails with an actionable message (not a crash).
 - `images.py` handles 2D overlay compositing using Pillow.
 - `juicy.py` matches colors between the 3D renders and the 2D overlays via per-channel linear color correction.
 
----
+______________________________________________________________________
 
 ## 6. vexy-stax-js
 
@@ -431,7 +436,7 @@ driven exclusively by `captionOpacities(scene,t)` (live view) or
 `three` and `gsap` deps retained, Tweakpane editor UI dropped from the shipped
 library (kept only in the demo's editor page if useful).
 
----
+______________________________________________________________________
 
 ## 7. Demo page (`i.vexy.art/dev/vexy-stax/`)
 
@@ -446,7 +451,7 @@ Analogous to `lines-nano`: a static folder served as-is, importing the built
 
 Loads slides from `../../../testdata/airbl-lores/` (or bundled copies).
 
----
+______________________________________________________________________
 
 ## 8. Testing & verification
 
@@ -463,21 +468,21 @@ Loads slides from `../../../testdata/airbl-lores/` (or bundled copies).
 - **Determinism**: `geometry.py` and `geometry.js` tested against the same
   fixture vectors so the math provably matches.
 
----
+______________________________________________________________________
 
 ## 9. Completed implementation phases
 
 All phases below were completed during issues 301 and 302.
 
 1. Scene format v1 + JSON schema + example scene from `airbl-lores`.
-2. `vexy-stax-py` scaffold (pyproject, scene.py, geometry.py, engine base, CLI).
-3. Blender engine (expanded/compact + opacity + captions; image + video).
-4. pygfx engine (GPU off-screen via WGPU).
-5. `vexy-stax-js` scaffold (vite, scene.js, geometry.js, stage.js; ESM + element
-   + global).
-6. JS ops (image, video, playable, scrollspy).
-7. Playwright engine (drives the JS build in headless Chromium).
-8. Demo page (`i.vexy.art/dev/vexy-stax/`).
-9. Issue 302: dual-axis compact framing, margin-matched expanded framing, caption
+1. `vexy-stax-py` scaffold (pyproject, scene.py, geometry.py, engine base, CLI).
+1. Blender engine (expanded/compact + opacity + captions; image + video).
+1. pygfx engine (GPU off-screen via WGPU).
+1. `vexy-stax-js` scaffold (vite, scene.js, geometry.js, stage.js; ESM + element
+   - global).
+1. JS ops (image, video, playable, scrollspy).
+1. Playwright engine (drives the JS build in headless Chromium).
+1. Demo page (`i.vexy.art/dev/vexy-stax/`).
+1. Issue 302: dual-axis compact framing, margin-matched expanded framing, caption
    model + staggered fade math, caption render in all engines, smooth video
    defaults (30 fps / 2 s).

@@ -47,9 +47,9 @@ vexy-stax-py/
 Geometry changes affect every renderer. Work in this order:
 
 1. Update `SPEC.md` section 3, which is the source of truth.
-2. Change `src/vexy_stax/geometry.py` and `vexy-stax-js/src/geometry.js` together.
-3. Update the expectations in `tests/test_geometry.py` and the JS tests.
-4. Run `python example.py` to render the showcase with every available engine, then `uv run -s verify_302.py` to compare the engines' output.
+1. Change `src/vexy_stax/geometry.py` and `vexy-stax-js/src/geometry.js` together.
+1. Update the expectations in `tests/test_geometry.py` and the JS tests.
+1. Run `python example.py` to render the showcase with every available engine, then `uv run -s verify_302.py` to compare the engines' output.
 
 ## Changing the scene format
 
@@ -63,14 +63,14 @@ uv run pytest -q -m slow         # long video renders
 uv run pytest -q -m blender      # only the Blender tests
 ```
 
-| File | Covers |
-|------|--------|
-| `tests/test_scene.py` | model parsing, defaults, rejection of unknown fields, `load_scene()` |
-| `tests/test_geometry.py` | cameras, gaps, frame plans, captions, easing, opacity |
-| `tests/test_cli.py` | `dir2scene` output, sorting, flags, captions, errors |
-| `tests/test_images.py` | Pillow overlay |
-| `tests/test_juicy.py` | colour correction |
-| `tests/test_pygfx.py`, `tests/test_blender.py`, `tests/test_playwright.py` | engine renders |
+| File                                                                       | Covers                                                               |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `tests/test_scene.py`                                                      | model parsing, defaults, rejection of unknown fields, `load_scene()` |
+| `tests/test_geometry.py`                                                   | cameras, gaps, frame plans, captions, easing, opacity                |
+| `tests/test_cli.py`                                                        | `dir2scene` output, sorting, flags, captions, errors                 |
+| `tests/test_images.py`                                                     | Pillow overlay                                                       |
+| `tests/test_juicy.py`                                                      | colour correction                                                    |
+| `tests/test_pygfx.py`, `tests/test_blender.py`, `tests/test_playwright.py` | engine renders                                                       |
 
 The markers `blender`, `pygfx`, `playwright` and `slow` are declared in `pyproject.toml`. Engine tests skip themselves when the engine is unavailable. Tests use the sample deck in `testdata/airbl-lores/` (nine layers, 1247 × 806), so they run without network access.
 
@@ -105,9 +105,9 @@ The version comes from git tags through hatch-vcs (`[tool.hatch.version] source 
 `./publish.sh` makes a release:
 
 1. `uvx gitnextver` commits pending changes, tags the next `vX.Y.Z` and pushes.
-2. The script checks that `HEAD` carries a `vX.Y.Z` tag and stops if not.
-3. `./build.sh package` builds the sdist and wheel and checks them with twine.
-4. With `gh` signed in, `scripts/pypi-upload.sh` attaches both files to a draft GitHub release, dispatches `pypi-upload.yml` and waits for the result. The workflow uploads the files through PyPI Trusted Publishing (OIDC) and deletes the draft after a successful upload.
+1. The script checks that `HEAD` carries a `vX.Y.Z` tag and stops if not.
+1. `./build.sh package` builds the sdist and wheel and checks them with twine.
+1. With `gh` signed in, `scripts/pypi-upload.sh` attaches both files to a draft GitHub release, dispatches `pypi-upload.yml` and waits for the result. The workflow uploads the files through PyPI Trusted Publishing (OIDC) and deletes the draft after a successful upload.
 
 Configure the trusted publisher on the PyPI project `vexy-stax` with repository `vexyart/vexy-stax-py`, workflow `pypi-upload.yml` and environment `pypi`.
 

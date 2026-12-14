@@ -10,30 +10,39 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
-keywords = ["3d", "rendering", "slides", "layers", "blender", "pygfx", "playwright", "animation"]
+keywords = [
+  "3d",
+  "rendering",
+  "slides",
+  "layers",
+  "blender",
+  "pygfx",
+  "playwright",
+  "animation",
+]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Environment :: Console",
-    "Intended Audience :: Developers",
-    "Intended Audience :: End Users/Desktop",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Multimedia :: Graphics :: 3D Rendering",
-    "Topic :: Multimedia :: Video",
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics :: 3D Rendering",
+  "Topic :: Multimedia :: Video",
 ]
 dependencies = [
-    "fire",
-    "rich",
-    "pillow",
-    "numpy",
-    "pydantic>=2",
-    "opencv-python-headless",
-    "pygfx>=0.16.0",
-    "pylinalg>=0.6.8",
-    "playwright>=1.60.0",
+  "fire",
+  "rich",
+  "pillow",
+  "numpy",
+  "pydantic>=2",
+  "opencv-python-headless",
+  "pygfx>=0.16.0",
+  "pylinalg>=0.6.8",
+  "playwright>=1.60.0",
 ]
 
 [project.urls]
@@ -61,22 +70,19 @@ artifacts = ["src/vexy_stax/fonts/*.ttf", "src/vexy_stax/fonts/*.txt"]
 # Ship the package, tests and the small sample deck the tests need; leave out the
 # generated site, doc sources, CI config, gate snapshots and the large sample decks.
 include = [
-    "src/vexy_stax",
-    "tests",
-    "testdata/airbl-lores",
-    "testdata/*.json",
-    "schema",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE",
-    "SPEC.md",
+  "src/vexy_stax",
+  "tests",
+  "testdata/airbl-lores",
+  "testdata/*.json",
+  "schema",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "SPEC.md",
 ]
 
 [tool.hatch.envs.default]
-dependencies = [
-    "pytest",
-    "pytest-cov",
-]
+dependencies = ["pytest", "pytest-cov"]
 
 [tool.hatch.envs.default.scripts]
 test = "pytest {args:tests}"
@@ -86,10 +92,10 @@ cov = "pytest --cov=vexy_stax {args:tests}"
 testpaths = ["tests"]
 addopts = "-v --tb=short -m 'not slow'"
 markers = [
-    "blender: tests that invoke the real Blender binary (skipped if absent)",
-    "pygfx: tests that drive the pygfx GPU renderer (skipped if not importable)",
-    "playwright: tests that drive the JS build in headless Chromium (skipped if unavailable)",
-    "slow: long-running tests (e.g. video renders); opt-in via -m slow",
+  "blender: tests that invoke the real Blender binary (skipped if absent)",
+  "pygfx: tests that drive the pygfx GPU renderer (skipped if not importable)",
+  "playwright: tests that drive the JS build in headless Chromium (skipped if unavailable)",
+  "slow: long-running tests (e.g. video renders); opt-in via -m slow",
 ]
 
 [tool.ruff]
@@ -115,7 +121,4 @@ module = ["fire", "pygfx", "pylinalg", "rendercanvas.*"]
 ignore_missing_imports = true
 
 [dependency-groups]
-dev = [
-    "pytest>=9.0.2",
-    "pytest-cov>=7.1.0",
-]
+dev = ["pytest>=9.0.2", "pytest-cov>=7.1.0"]

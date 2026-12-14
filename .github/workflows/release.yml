@@ -1,46 +1,37 @@
 # this_file: .github/workflows/release.yml
 name: Release
-
 on:
   push:
     tags:
       - 'v*'
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Required for hatch-vcs to get version from git tag
-
+          fetch-depth: 0 # Required for hatch-vcs to get version from git tag
       - uses: astral-sh/setup-uv@v5
-
       - name: Set up Python
         run: uv python install 3.12
-
       - name: Build package
         run: uv build
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/
-
   github-release:
     needs: build
     runs-on: ubuntu-latest
     permissions:
-      contents: write  # Create the GitHub Release
+      contents: write # Create the GitHub Release
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:

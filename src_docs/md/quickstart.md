@@ -16,19 +16,21 @@ vexy-stax dir2scene testdata/airbl-lores --out scene.json --transition_kind expa
 `dir2scene` does the following:
 
 1. Collects the `.png`, `.jpg`, `.jpeg` and `.webp` files in the folder.
-2. Sorts them in natural order, so `2.png` comes before `10.png`. The first file becomes slide 0, the farthest plate.
-3. Reads the first image's size and uses it as the scene size, here `1247 × 806`.
-4. Sets the expanded plate spacing `camera.gap` to 38 % of the width, rounded down: `int(1247 × 0.38) = 473`.
-5. Builds a caption from each file name. It strips the prefix shared by all names (`airbl-0`), strips leading and trailing digits and separators, replaces `-` and `_` with spaces, and title-cases the rest. `airbl-020-source.png` becomes `Source`; `airbl-090-ui.png` becomes `Ui`.
-6. Because `--transition_kind expand` is set, adds a `transition` block (`duration` 3.0 s, `wait` 1.0 s, 30 fps, `easeInOutCubic`).
-7. Writes the scene and prints its absolute path. Slide paths are written relative to the scene file.
+1. Sorts them in natural order, so `2.png` comes before `10.png`. The first file becomes slide 0, the farthest plate.
+1. Reads the first image's size and uses it as the scene size, here `1247 × 806`.
+1. Sets the expanded plate spacing `camera.gap` to 38 % of the width, rounded down: `int(1247 × 0.38) = 473`.
+1. Builds a caption from each file name. It strips the prefix shared by all names (`airbl-0`), strips leading and trailing digits and separators, replaces `-` and `_` with spaces, and title-cases the rest. `airbl-020-source.png` becomes `Source`; `airbl-090-ui.png` becomes `Ui`.
+1. Because `--transition_kind expand` is set, adds a `transition` block (`duration` 3.0 s, `wait` 1.0 s, 30 fps, `easeInOutCubic`).
+1. Writes the scene and prints its absolute path. Slide paths are written relative to the scene file.
 
 !!! warning "Remove the explicit `gap: null` entries"
-    `dir2scene` writes `"gap": null` into every slide. In the scene format an **explicit** `null` gap means "minimal gap", so every plate collapses to 3 points in the expanded view too. Delete the per-slide `gap` keys so the slides inherit `camera.gap`, for example with jq:
+`dir2scene` writes `"gap": null` into every slide. In the scene format an **explicit** `null` gap means "minimal gap", so every plate collapses to 3 points in the expanded view too. Delete the per-slide `gap` keys so the slides inherit `camera.gap`, for example with jq:
 
-    ```bash
-    jq 'del(.slides[].gap)' scene.json > scene.tmp && mv scene.tmp scene.json
-    ```
+````
+```bash
+jq 'del(.slides[].gap)' scene.json > scene.tmp && mv scene.tmp scene.json
+```
+````
 
 ## 2. Render the expanded view
 
@@ -56,13 +58,13 @@ With no `--engine`, video uses `blender`. For a faster preview use `--engine pyg
 
 The frame count comes from the scene. For this `expand` transition at 30 fps:
 
-| Part | Frames |
-|------|--------|
-| Held first frame (`video.first_hold`) | 10 |
-| Transition leg (`round(3.0 × 30)`) | 90 |
-| Hold at the end of the leg (`round(1.0 × 30)`) | 30 |
-| Held last frame (`video.last_hold`) | 10 |
-| **Total** | **140** |
+| Part                                           | Frames  |
+| ---------------------------------------------- | ------- |
+| Held first frame (`video.first_hold`)          | 10      |
+| Transition leg (`round(3.0 × 30)`)             | 90      |
+| Hold at the end of the leg (`round(1.0 × 30)`) | 30      |
+| Held last frame (`video.last_hold`)            | 10      |
+| **Total**                                      | **140** |
 
 You can override the video settings without editing the scene:
 

@@ -15,13 +15,13 @@ No engine computes its own camera. Every engine takes the camera pose, gaps, pla
 
 ## Comparison
 
-| | `pygfx` | `blender` | `playwright` |
-|--|---------|-----------|--------------|
-| Draws with | pygfx on WGPU, off-screen | Blender (Cycles, or Eevee in turbo mode) in a subprocess | vexy-stax-js three.js stage in headless Chromium |
-| Default for | `render` | `video` | — |
-| Stills | supersampled ×2, Lanczos downscale | full `scene.size` | supersampled ×2, Lanczos downscale |
-| Video | PNG sequence + ffmpeg | PNG sequence + ffmpeg, long edge capped at 1920 px | captured frames + ffmpeg |
-| Needs | WGPU backend; ffmpeg for video | Blender binary; ffmpeg for video | Chromium for Playwright, a built sibling `vexy-stax-js`, ffmpeg for video |
+|             | `pygfx`                            | `blender`                                                | `playwright`                                                              |
+| ----------- | ---------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Draws with  | pygfx on WGPU, off-screen          | Blender (Cycles, or Eevee in turbo mode) in a subprocess | vexy-stax-js three.js stage in headless Chromium                          |
+| Default for | `render`                           | `video`                                                  | —                                                                         |
+| Stills      | supersampled ×2, Lanczos downscale | full `scene.size`                                        | supersampled ×2, Lanczos downscale                                        |
+| Video       | PNG sequence + ffmpeg              | PNG sequence + ffmpeg, long edge capped at 1920 px       | captured frames + ffmpeg                                                  |
+| Needs       | WGPU backend; ffmpeg for video     | Blender binary; ffmpeg for video                         | Chromium for Playwright, a built sibling `vexy-stax-js`, ffmpeg for video |
 
 All three encode video as H.264 with `-crf 18` and `+faststart`.
 
@@ -69,13 +69,13 @@ Finding Blender: `blender` on `PATH`, then `/opt/homebrew/bin/blender`, then `/A
 
 Render settings:
 
-| Setting | Default | With `VEXY_STAX_TURBO=1` |
-|---------|---------|--------------------------|
-| Renderer | Cycles | Eevee |
-| Samples | 16 | 8 |
-| Denoiser | OpenImageDenoise | — |
-| Cycles `max_bounces` | 4 | — |
-| Cycles `transparent_max_bounces` | `max(64, 4 × number of plates)` | — |
+| Setting                          | Default                         | With `VEXY_STAX_TURBO=1` |
+| -------------------------------- | ------------------------------- | ------------------------ |
+| Renderer                         | Cycles                          | Eevee                    |
+| Samples                          | 16                              | 8                        |
+| Denoiser                         | OpenImageDenoise                | —                        |
+| Cycles `max_bounces`             | 4                               | —                        |
+| Cycles `transparent_max_bounces` | `max(64, 4 × number of plates)` | —                        |
 
 The high transparent-bounce limit keeps the dense head-on stack of the compact view from rendering black.
 
@@ -88,9 +88,9 @@ Use Blender for final output, especially decks with many transparent layers.
 The Playwright engine reuses the browser renderer instead of drawing on its own:
 
 1. It serves the directory that contains both checkouts over a local HTTP server, so textures load without `file://` restrictions.
-2. It opens a generated harness page in headless Chromium. The page loads `vexy-stax-js/dist/vexy-stax.element.js` and mounts the scene in a `<vexy-stax>` element. Slide paths are rewritten to `http://` URLs under the served root.
-3. For a still, it screenshots the WebGL canvas.
-4. For video, it computes `frame_plan()` in Python, sends each `FrameState` to the page's `stage.applyFrameState`, captures the canvas, and assembles the frames with ffmpeg.
+1. It opens a generated harness page in headless Chromium. The page loads `vexy-stax-js/dist/vexy-stax.element.js` and mounts the scene in a `<vexy-stax>` element. Slide paths are rewritten to `http://` URLs under the served root.
+1. For a still, it screenshots the WebGL canvas.
+1. For video, it computes `frame_plan()` in Python, sends each `FrameState` to the page's `stage.applyFrameState`, captures the canvas, and assembles the frames with ffmpeg.
 
 The engine locates the bundle at `../vexy-stax-js/dist/vexy-stax.element.js` relative to the `vexy-stax-py` checkout. If it is missing, rendering fails with `FileNotFoundError` and the build command. It therefore works from a development checkout of both repositories, not from a wheel installed on its own.
 
@@ -119,8 +119,8 @@ The availability probes are cheap: `shutil.which("blender")` for Blender, and `i
 ## Adding an engine
 
 1. Create `src/vexy_stax/engines/myengine.py` with a class that has `name = "myengine"`, `render_image()` and `render_video()`. Raise `NotImplementedError` for anything not supported yet; the CLI reports it as "not ready".
-2. Take every camera pose and per-frame value from `vexy_stax.geometry`; don't recompute them.
-3. Call `register(MyEngine())` at module level.
-4. Add an availability probe for `"myengine"` to `_PROBES` in `engines/base.py`.
-5. Import the module in `_ensure_loaded()` in `engines/base.py`.
-6. Add tests with a pytest marker that skips when the engine is unavailable, like the existing `blender`, `pygfx` and `playwright` markers in `pyproject.toml`.
+1. Take every camera pose and per-frame value from `vexy_stax.geometry`; don't recompute them.
+1. Call `register(MyEngine())` at module level.
+1. Add an availability probe for `"myengine"` to `_PROBES` in `engines/base.py`.
+1. Import the module in `_ensure_loaded()` in `engines/base.py`.
+1. Add tests with a pytest marker that skips when the engine is unavailable, like the existing `blender`, `pygfx` and `playwright` markers in `pyproject.toml`.

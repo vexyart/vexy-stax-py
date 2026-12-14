@@ -28,7 +28,7 @@ def trak_font(
     # Validate that files end with .ttf
     if input_path.suffix.lower() != ".ttf":
         raise ValueError(f"Input font must be a .ttf file, got: {input_font}")
-    
+
     if output_path.suffix.lower() != ".ttf":
         raise ValueError(f"Output font must be a .ttf file, got: {output_font}")
 
@@ -39,9 +39,9 @@ def trak_font(
     font = TTFont(input_path)
 
     # Get UPM (Units Per Em)
-    if 'head' not in font:
+    if "head" not in font:
         raise ValueError("The font is missing the 'head' table, cannot determine UPM.")
-    upm = font['head'].unitsPerEm  # type: ignore[attr-defined]
+    upm = font["head"].unitsPerEm  # type: ignore[attr-defined]
     print(f"Font UPM: {upm}")
 
     # Calculate trak units
@@ -52,10 +52,10 @@ def trak_font(
     print(f"Calculated shift: {shift_val} -> Rounded up: {trak_units} font units")
 
     # Modify hmtx table
-    if 'hmtx' not in font:
+    if "hmtx" not in font:
         raise ValueError("The font is missing the 'hmtx' table.")
 
-    metrics = font['hmtx'].metrics  # type: ignore[attr-defined]
+    metrics = font["hmtx"].metrics  # type: ignore[attr-defined]
     modified_count = 0
     zero_count = 0
 

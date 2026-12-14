@@ -40,11 +40,11 @@ You don't have to write the scene by hand: `vexy-stax dir2scene assets/` scans a
 
 vexy-stax-py draws with one of three interchangeable engines:
 
-| Engine | How it draws | Default for |
-|--------|--------------|-------------|
-| `pygfx` | Off-screen GPU rendering with pygfx/WGPU | stills (`render`) |
-| `blender` | Runs Blender in the background with Cycles (or Eevee in turbo mode) | video (`video`) |
-| `playwright` | Loads the built vexy-stax-js bundle in headless Chromium | — |
+| Engine       | How it draws                                                        | Default for       |
+| ------------ | ------------------------------------------------------------------- | ----------------- |
+| `pygfx`      | Off-screen GPU rendering with pygfx/WGPU                            | stills (`render`) |
+| `blender`    | Runs Blender in the background with Cycles (or Eevee in turbo mode) | video (`video`)   |
+| `playwright` | Loads the built vexy-stax-js bundle in headless Chromium            | —                 |
 
 All three take their camera poses, plate spacing and opacities from one module, `vexy_stax.geometry`. The engines differ only in how they draw, so the same scene frames the same way in every engine.
 

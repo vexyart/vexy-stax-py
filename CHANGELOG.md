@@ -9,14 +9,18 @@ All notable changes to this project are documented here.
 ### Changed
 
 - The documentation now uses fly-january 0.4.0 or later (remote theme assets).
+
 - The documentation build now accepts fly-january 0.3.0 or later.
 
 - `./publish.sh` hands the local wheel and sdist to `pypi-upload.yml` for PyPI Trusted Publishing. The tag workflow creates the GitHub release. The owner must configure a trusted publisher on PyPI project `vexy-stax` for `vexyart/vexy-stax-py`, workflow `pypi-upload.yml`, environment `pypi`.
+
 - Site now uses the fly-january 0.2.1 theme (chrome: none).
+
 - **Pillow resampling constants use the modern `Image.Resampling.*` API** in the
   blender, pygfx, and playwright engines (`Image.LANCZOS` → `Image.Resampling.LANCZOS`,
   `Image.BILINEAR` → `Image.Resampling.BILINEAR`). Same behaviour; drops the deprecated
   top-level aliases before a future Pillow removes them.
+
 - **`geometry.py` vector helpers are fully typed** (`_sub`/`_dot`/`_cross` now take
   `tuple[float, float, float]`), so the parity-critical geometry module type-checks clean.
 
@@ -342,7 +346,7 @@ All notable changes to this project are documented here.
 ### Removed
 
 - **Floor shadows** (312): the short pale plate shadows on the floor (added under
-  307) were eliminated in every engine, along with the `SHADOW_*` geometry constants.
+  307\) were eliminated in every engine, along with the `SHADOW_*` geometry constants.
 
 ### Added
 
@@ -412,8 +416,7 @@ All notable changes to this project are documented here.
   `textAlign`, position, opacity, and visibility threshold.
 - **Python tests** (`tests/test_geometry.py`): `test_frame_state_dict_caption_key_camelcase`
   and `test_caption_opacities_aligned_with_slides` (ungated, run in all environments).
-- **Caption fade in the scene format**: optional top-level `caption_fade` `{window,
-  stagger}` (pydantic `CaptionFade`, `scene.js` parser, and
+- **Caption fade in the scene format**: optional top-level `caption_fade` `{window, stagger}` (pydantic `CaptionFade`, `scene.js` parser, and
   `schema/vexy-stax-scene.schema.json`).
 - **Responsive playable demo** (G008): `verify/example.mjs` generates a polished
   `outputs/playable.html` — the stage is locked to the scene's aspect ratio and

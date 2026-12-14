@@ -74,8 +74,8 @@ with `az = angle` and `el = elevation` in radians. `az = 0` is head-on; positive
 The distance and a horizontal pan are then solved so that, in the projected image:
 
 1. the deck is centred: the left margin equals the right margin,
-2. each margin equals the mean projected horizontal distance between adjacent plate centres,
-3. the deck's vertical extent fits within `V_FILL = 0.98` of the frame height, so nothing crops at the top or bottom. The bounds include the lifted slides and, with captions on, the caption row on the floor.
+1. each margin equals the mean projected horizontal distance between adjacent plate centres,
+1. the deck's vertical extent fits within `V_FILL = 0.98` of the frame height, so nothing crops at the top or bottom. The bounds include the lifted slides and, with captions on, the caption row on the floor.
 
 The solve uses bisection. Re-centring the pan runs 64 iterations; the margin-equals-gap distance and the vertical-fit distance run 80 iterations each, and the camera uses the larger of the two distances. The initial bracket comes from a bounding-box fit at `FILL = 0.85`. Bisection is deterministic, so Python and JavaScript converge to the same pose.
 
@@ -105,10 +105,10 @@ After each leg, `round(wait × fps)` copies of the end state are appended. Final
 
 Related helpers:
 
-| Function | Returns |
-|----------|---------|
-| `video_fps(scene)` | `video.fps`, else `transition.fps`, else 30 |
-| `video_dimensions(scene)` | `(video.width or size.width, video.height or size.height)` |
+| Function                   | Returns                                                                    |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `video_fps(scene)`         | `video.fps`, else `transition.fps`, else 30                                |
+| `video_dimensions(scene)`  | `(video.width or size.width, video.height or size.height)`                 |
 | `transition_frames(scene)` | `video.frames`, else `round(duration × video_fps)`; 0 without a transition |
 
 For the example `expand` transition: `transition_frames` is 90, the wait adds 30, and the holds add 20, so `len(frame_plan(scene)) == 140`.
@@ -123,16 +123,16 @@ For the example `expand` transition: `transition_frames` is 90, the wait adds 30
 
 ## Constants
 
-| Constant | Value | Use |
-|----------|-------|-----|
-| `MIN_GAP` | `3.0` | Compact spacing; replaces a zero gap. |
-| `FILL` | `0.85` | Bracket for the expanded distance solve. |
-| `V_FILL` | `0.98` | Maximum vertical fraction of the frame the expanded deck may fill. |
-| `REFLECTION_BLUR_FRAC` | `0.02` | Reflection blur radius as a fraction of the plate height. |
-| `CAPTION_FADE_WINDOW` | `0.9` | Default `caption_fade.window`. |
-| `CAPTION_STAGGER` | `0.3` | Default `caption_fade.stagger`. |
-| `CAPTION_PLATE_HEIGHT_FRAC` | `0.1 × 4/3` ≈ 0.1333 | Default caption-plate height as a fraction of the scene height. |
-| `CAPTION_FONT_FRAC_OF_PLATE` | `0.75` | Text size as a fraction of the caption-plate height. |
-| `CAPTION_PLATE_PAD_EM` | `0.75` | Horizontal padding on each side of the caption text, in em. |
-| `CAPTION_BASELINE_EM` | `1.0` | Text baseline height above the floor, in em. |
-| `CAPTION_GAP_EM` | `0.0` | Horizontal offset of the caption anchor, in em. |
+| Constant                     | Value                | Use                                                                |
+| ---------------------------- | -------------------- | ------------------------------------------------------------------ |
+| `MIN_GAP`                    | `3.0`                | Compact spacing; replaces a zero gap.                              |
+| `FILL`                       | `0.85`               | Bracket for the expanded distance solve.                           |
+| `V_FILL`                     | `0.98`               | Maximum vertical fraction of the frame the expanded deck may fill. |
+| `REFLECTION_BLUR_FRAC`       | `0.02`               | Reflection blur radius as a fraction of the plate height.          |
+| `CAPTION_FADE_WINDOW`        | `0.9`                | Default `caption_fade.window`.                                     |
+| `CAPTION_STAGGER`            | `0.3`                | Default `caption_fade.stagger`.                                    |
+| `CAPTION_PLATE_HEIGHT_FRAC`  | `0.1 × 4/3` ≈ 0.1333 | Default caption-plate height as a fraction of the scene height.    |
+| `CAPTION_FONT_FRAC_OF_PLATE` | `0.75`               | Text size as a fraction of the caption-plate height.               |
+| `CAPTION_PLATE_PAD_EM`       | `0.75`               | Horizontal padding on each side of the caption text, in em.        |
+| `CAPTION_BASELINE_EM`        | `1.0`                | Text baseline height above the floor, in em.                       |
+| `CAPTION_GAP_EM`             | `0.0`                | Horizontal offset of the caption anchor, in em.                    |

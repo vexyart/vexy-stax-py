@@ -21,26 +21,26 @@ Both keep the slide's `Z` position, so in the angled expanded view each caption 
 
 All sizes derive from the caption size, 1 em in scene points:
 
-| Quantity | Formula | 1920 × 1080 scene |
-|----------|---------|-------------------|
-| Caption size (`caption_size`) | `caption_defaults.size`, else `max(8, 0.10 × height)` | 108 |
-| Plate height (`caption_plate_height`) | `caption size / 0.75` | 144 |
-| Plate centre Y (`caption_plate_center_y`) | `−height/2 + plate height/2` | −468 |
-| Text baseline Y (`caption_baseline_y`) | `−height/2 + 1.0 em` | −432 |
-| Left edge X (`caption_anchor_x`) | `−width/2` | −960 |
-| Plate width | text width + 0.75 em padding on each side | depends on the text |
-| Slide lift (`slide_lift`) | plate height | 144 |
+| Quantity                                  | Formula                                               | 1920 × 1080 scene   |
+| ----------------------------------------- | ----------------------------------------------------- | ------------------- |
+| Caption size (`caption_size`)             | `caption_defaults.size`, else `max(8, 0.10 × height)` | 108                 |
+| Plate height (`caption_plate_height`)     | `caption size / 0.75`                                 | 144                 |
+| Plate centre Y (`caption_plate_center_y`) | `−height/2 + plate height/2`                          | −468                |
+| Text baseline Y (`caption_baseline_y`)    | `−height/2 + 1.0 em`                                  | −432                |
+| Left edge X (`caption_anchor_x`)          | `−width/2`                                            | −960                |
+| Plate width                               | text width + 0.75 em padding on each side             | depends on the text |
+| Slide lift (`slide_lift`)                 | plate height                                          | 144                 |
 
 The text always takes 75 % of the plate height, whether the size is the default or set explicitly.
 
 ## Colours and border
 
-| Element | Default | Set with |
-|---------|---------|----------|
-| Text | `#222222` | `caption_defaults.color`, or a caption's `style.color` |
-| Plate fill | `edge.color` (`#f2f2f2`) | `caption_defaults.fill_color` |
-| Plate border colour | `edge.color` | `caption_defaults.border_color` |
-| Border thickness | `edge.width × height` (0, off) | `edge.width` |
+| Element             | Default                        | Set with                                               |
+| ------------------- | ------------------------------ | ------------------------------------------------------ |
+| Text                | `#222222`                      | `caption_defaults.color`, or a caption's `style.color` |
+| Plate fill          | `edge.color` (`#f2f2f2`)       | `caption_defaults.fill_color`                          |
+| Plate border colour | `edge.color`                   | `caption_defaults.border_color`                        |
+| Border thickness    | `edge.width × height` (0, off) | `edge.width`                                           |
 
 The caption border uses the same thickness as the slide-plate border, so with the default `edge.width` of 0 neither has a border.
 
@@ -58,12 +58,12 @@ A file path works in all engines. The Blender engine replaces anything that isn'
 
 ## Visibility per view
 
-| `show_in` | Compact | Expanded | During a transition |
-|-----------|---------|----------|---------------------|
-| `expanded` (default) | 0 | 1 | Fades in near the expanded end, staggered |
-| `compact` | 1 | 0 | `1 − t` |
-| `both` | 1 | 1 | 1 |
-| `none` | 0 | 0 | 0 |
+| `show_in`            | Compact | Expanded | During a transition                       |
+| -------------------- | ------- | -------- | ----------------------------------------- |
+| `expanded` (default) | 0       | 1        | Fades in near the expanded end, staggered |
+| `compact`            | 1       | 0        | `1 − t`                                   |
+| `both`               | 1       | 1        | 1                                         |
+| `none`               | 0       | 0        | 0                                         |
 
 ## Fade timing
 
@@ -80,13 +80,13 @@ So the backmost caption starts first, at `t = 1 − window`, and the frontmost r
 
 With the defaults (`window` 0.9, `stagger` 0.3) and three slides, `spread` is 0.27 and `ramp` 0.63:
 
-| `t` | Slide 0 | Slide 1 | Slide 2 |
-|-----|---------|---------|---------|
-| 0.1 | 0.000 | 0.000 | 0.000 |
-| 0.5 | 0.635 | 0.421 | 0.206 |
-| 0.75 | 1.000 | 0.817 | 0.603 |
-| 0.9 | 1.000 | 1.000 | 0.841 |
-| 1.0 | 1.000 | 1.000 | 1.000 |
+| `t`  | Slide 0 | Slide 1 | Slide 2 |
+| ---- | ------- | ------- | ------- |
+| 0.1  | 0.000   | 0.000   | 0.000   |
+| 0.5  | 0.635   | 0.421   | 0.206   |
+| 0.75 | 1.000   | 0.817   | 0.603   |
+| 0.9  | 1.000   | 1.000   | 0.841   |
+| 1.0  | 1.000   | 1.000   | 1.000   |
 
 ### Stagger in frames
 
